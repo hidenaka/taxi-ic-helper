@@ -1,8 +1,8 @@
 {
   "schema_version": 4,
-  "generatedAt": "2026-11-29T08:26:00+09:00",
+  "generatedAt": "2026-11-29T08:32:00+09:00",
   "note": "15分あたりの列移動回数(相対指標)。計測の都合で実際より少なめに出る。出庫台数=列移動回数×横台数(rowWidth)。",
-  "trainedRows": 17352,
+  "trainedRows": 17353,
   "flightApplied": true,
   "learnedLag": {
     "stall1": {
@@ -37,7 +37,7 @@
     "stall4": 8
   },
   "current": {
-    "time": "08:26",
+    "time": "08:32",
     "stalls": {
       "stall1": {
         "actual": 0,
@@ -47,17 +47,17 @@
       "stall2": {
         "actual": 0,
         "departure": 0,
-        "forecast": 0
+        "forecast": 0.1
       },
       "stall3": {
         "actual": 0,
-        "departure": 1,
-        "forecast": 0.2
+        "departure": 0,
+        "forecast": 0.6
       },
       "stall4": {
         "actual": 0,
         "departure": 0,
-        "forecast": 0
+        "forecast": 0.1
       }
     }
   },
@@ -717,6 +717,24 @@
         "nightRate": 0.008,
         "imageQcLowRate": 0.008
       }
+    },
+    {
+      "time": "08:15",
+      "stalls": {
+        "stall1": 0,
+        "stall2": 0,
+        "stall3": 0,
+        "stall4": 0
+      },
+      "quality": {
+        "confidence": "normal",
+        "condition": "day",
+        "reasons": [],
+        "sampleRows": 3681,
+        "rainRate": 0.142,
+        "nightRate": 0.008,
+        "imageQcLowRate": 0.012
+      }
     }
   ],
   "slots": [
@@ -1363,7 +1381,7 @@
       "stalls": {
         "stall1": 0,
         "stall2": 0,
-        "stall3": 0.3,
+        "stall3": 0.1,
         "stall4": 0
       },
       "quality": {
@@ -1381,14 +1399,14 @@
       "stalls": {
         "stall1": 0,
         "stall2": 0,
-        "stall3": 0.2,
+        "stall3": 0.1,
         "stall4": 0
       },
       "quality": {
         "confidence": "normal",
         "condition": "day",
         "reasons": [],
-        "sampleRows": 3674,
+        "sampleRows": 3681,
         "rainRate": 0.142,
         "nightRate": 0.008,
         "imageQcLowRate": 0.012
@@ -1399,14 +1417,14 @@
       "stalls": {
         "stall1": 0,
         "stall2": 0.1,
-        "stall3": 0.4,
+        "stall3": 0.6,
         "stall4": 0.1
       },
       "quality": {
         "confidence": "normal",
         "condition": "day",
         "reasons": [],
-        "sampleRows": 3673,
+        "sampleRows": 3677,
         "rainRate": 0.139,
         "nightRate": 0.008,
         "imageQcLowRate": 0.012
@@ -1417,7 +1435,7 @@
       "stalls": {
         "stall1": 0,
         "stall2": 0.1,
-        "stall3": 0.2,
+        "stall3": 0.3,
         "stall4": 0.1
       },
       "quality": {
@@ -1433,7 +1451,7 @@
     {
       "time": "09:00",
       "stalls": {
-        "stall1": 0.3,
+        "stall1": 0.2,
         "stall2": 0.1,
         "stall3": 0.2,
         "stall4": 0
@@ -1488,8 +1506,8 @@
       "time": "09:45",
       "stalls": {
         "stall1": 0.1,
-        "stall2": 0.1,
-        "stall3": 0.3,
+        "stall2": 0.2,
+        "stall3": 0.4,
         "stall4": 0.2
       },
       "quality": {
@@ -1507,7 +1525,7 @@
       "stalls": {
         "stall1": 0.1,
         "stall2": 0,
-        "stall3": 0.3,
+        "stall3": 0.2,
         "stall4": 0.1
       },
       "quality": {
@@ -1525,7 +1543,7 @@
       "stalls": {
         "stall1": 0.1,
         "stall2": 0.1,
-        "stall3": 0.9,
+        "stall3": 1.1,
         "stall4": 0
       },
       "quality": {
@@ -1543,7 +1561,7 @@
       "stalls": {
         "stall1": 0.2,
         "stall2": 0.2,
-        "stall3": 0.3,
+        "stall3": 0.5,
         "stall4": 0.1
       },
       "quality": {
@@ -1580,7 +1598,7 @@
         "stall1": 0.3,
         "stall2": 0.3,
         "stall3": 0.2,
-        "stall4": 0.1
+        "stall4": 0.2
       },
       "quality": {
         "confidence": "normal",
@@ -1598,7 +1616,7 @@
         "stall1": 0.3,
         "stall2": 0.3,
         "stall3": 0.3,
-        "stall4": 0.1
+        "stall4": 0
       },
       "quality": {
         "confidence": "normal",
@@ -1796,7 +1814,7 @@
         "stall1": 0.5,
         "stall2": 0.6,
         "stall3": 1.2,
-        "stall4": 0.4
+        "stall4": 0.5
       },
       "quality": {
         "confidence": "normal",
@@ -1814,7 +1832,7 @@
         "stall1": 0.2,
         "stall2": 0.4,
         "stall3": 1,
-        "stall4": 0.4
+        "stall4": 0.3
       },
       "quality": {
         "confidence": "normal",
