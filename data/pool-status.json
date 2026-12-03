@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-03T14:48:47+09:00",
+  "generatedAt": "2026-12-03T14:54:45+09:00",
   "total": {
-    "occ": 95,
+    "occ": 94,
     "level": "普通"
   },
   "activity": {
-    "recent1hDepartures": 3,
+    "recent1hDepartures": 6,
     "typical1h": null,
     "ratio": null,
-    "level": "low",
+    "level": "mid",
     "arrow": "down",
     "sameConditionCompare": null
   },
@@ -16,12 +16,12 @@
     "stall1": {
       "label": "第1乗り場",
       "terminal": "T1",
-      "occ": 4,
-      "recent1hDep": 1,
-      "waitMin": null,
-      "trend": "down",
+      "occ": 3,
+      "recent1hDep": 2,
+      "waitMin": 90,
+      "trend": "flat",
       "fillRate": 0.608,
-      "rankHint": "most-active",
+      "rankHint": null,
       "fillMethod": "surface"
     },
     "stall2": {
@@ -31,15 +31,15 @@
       "recent1hDep": 2,
       "waitMin": null,
       "trend": "down",
-      "fillRate": 0.848,
-      "rankHint": null,
+      "fillRate": 0.823,
+      "rankHint": "most-active",
       "fillMethod": "surface"
     },
     "stall3": {
       "label": "第3乗り場",
       "terminal": "T2",
       "occ": 26,
-      "recent1hDep": 0,
+      "recent1hDep": 1,
       "waitMin": null,
       "trend": "down",
       "fillRate": 0.648,
@@ -50,9 +50,9 @@
       "label": "第4乗り場",
       "terminal": "T2",
       "occ": 22,
-      "recent1hDep": 0,
+      "recent1hDep": 1,
       "waitMin": null,
-      "trend": "flat",
+      "trend": "up",
       "fillRate": 0.3729,
       "rankHint": "most-low",
       "fillMethod": "count"
@@ -60,30 +60,22 @@
   },
   "terminalArrivals": {
     "T1": {
-      "next30": 11,
-      "next60": 21
+      "next30": 10,
+      "next60": 22
     },
     "T2": {
-      "next30": 18,
-      "next60": 37
+      "next30": 14,
+      "next60": 31
     }
   },
   "terminalArrivalsList": {
     "T1": [
       {
-        "flightNumber": "JL314",
-        "airline": "JAL",
-        "fromName": "福岡",
-        "seatCount": 369,
-        "lobbyExitMinutes": 3,
-        "lobbyExitTime": "14:52"
-      },
-      {
         "flightNumber": "JL510",
         "airline": "JAL",
         "fromName": "千歳",
         "seatCount": 369,
-        "lobbyExitMinutes": 6,
+        "lobbyExitMinutes": 0,
         "lobbyExitTime": "14:55"
       },
       {
@@ -91,7 +83,7 @@
         "airline": "JAL",
         "fromName": "那覇",
         "seatCount": 369,
-        "lobbyExitMinutes": 7,
+        "lobbyExitMinutes": 1,
         "lobbyExitTime": "14:56"
       },
       {
@@ -99,7 +91,7 @@
         "airline": "ANA",
         "fromName": "福岡",
         "seatCount": 146,
-        "lobbyExitMinutes": 9,
+        "lobbyExitMinutes": 3,
         "lobbyExitTime": "14:58"
       },
       {
@@ -107,41 +99,25 @@
         "airline": "JAL",
         "fromName": "南紀白浜",
         "seatCount": 95,
-        "lobbyExitMinutes": 12,
+        "lobbyExitMinutes": 6,
         "lobbyExitTime": "15:01"
+      },
+      {
+        "flightNumber": "JL118",
+        "airline": "JAL",
+        "fromName": "伊丹",
+        "seatCount": 166,
+        "lobbyExitMinutes": 25,
+        "lobbyExitTime": "15:20"
       }
     ],
     "T2": [
-      {
-        "flightNumber": "NH464",
-        "airline": "ANA",
-        "fromName": "那覇",
-        "seatCount": 200,
-        "lobbyExitMinutes": 0,
-        "lobbyExitTime": "14:49"
-      },
-      {
-        "flightNumber": "NH062",
-        "airline": "ANA",
-        "fromName": "千歳",
-        "seatCount": 405,
-        "lobbyExitMinutes": 1,
-        "lobbyExitTime": "14:50"
-      },
-      {
-        "flightNumber": "NH646",
-        "airline": "ANA",
-        "fromName": "熊本",
-        "seatCount": 194,
-        "lobbyExitMinutes": 4,
-        "lobbyExitTime": "14:53"
-      },
       {
         "flightNumber": "NH1080",
         "airline": "ANA",
         "fromName": "宮古",
         "seatCount": 194,
-        "lobbyExitMinutes": 8,
+        "lobbyExitMinutes": 2,
         "lobbyExitTime": "14:57"
       },
       {
@@ -149,8 +125,32 @@
         "airline": "ANA",
         "fromName": "宮崎",
         "seatCount": 166,
-        "lobbyExitMinutes": 13,
+        "lobbyExitMinutes": 7,
         "lobbyExitTime": "15:02"
+      },
+      {
+        "flightNumber": "NH566",
+        "airline": "ANA",
+        "fromName": "高知",
+        "seatCount": 146,
+        "lobbyExitMinutes": 8,
+        "lobbyExitTime": "15:03"
+      },
+      {
+        "flightNumber": "NH1894",
+        "airline": "ANA",
+        "fromName": "八丈島",
+        "seatCount": 146,
+        "lobbyExitMinutes": 10,
+        "lobbyExitTime": "15:05"
+      },
+      {
+        "flightNumber": "NH2416",
+        "airline": "ANA",
+        "fromName": "熊本",
+        "seatCount": 166,
+        "lobbyExitMinutes": 18,
+        "lobbyExitTime": "15:13"
       }
     ]
   },
@@ -161,7 +161,7 @@
         "airline": "ANA",
         "fromName": "福岡",
         "seatCount": 146,
-        "lobbyExitMinutes": 9,
+        "lobbyExitMinutes": 3,
         "lobbyExitTime": "14:58"
       },
       {
@@ -169,7 +169,7 @@
         "airline": "JAL",
         "fromName": "伊丹",
         "seatCount": 166,
-        "lobbyExitMinutes": 31,
+        "lobbyExitMinutes": 25,
         "lobbyExitTime": "15:20"
       },
       {
@@ -177,7 +177,7 @@
         "airline": "ANA",
         "fromName": "関空",
         "seatCount": 146,
-        "lobbyExitMinutes": 41,
+        "lobbyExitMinutes": 35,
         "lobbyExitTime": "15:30"
       },
       {
@@ -185,25 +185,25 @@
         "airline": "ANA",
         "fromName": "北九州",
         "seatCount": 194,
-        "lobbyExitMinutes": 56,
+        "lobbyExitMinutes": 50,
         "lobbyExitTime": "15:45"
+      },
+      {
+        "flightNumber": "JL572",
+        "airline": "JAL",
+        "fromName": "帯広",
+        "seatCount": 166,
+        "lobbyExitMinutes": 59,
+        "lobbyExitTime": "15:54"
       }
     ],
     "2": [
-      {
-        "flightNumber": "JL314",
-        "airline": "JAL",
-        "fromName": "福岡",
-        "seatCount": 369,
-        "lobbyExitMinutes": 3,
-        "lobbyExitTime": "14:52"
-      },
       {
         "flightNumber": "JL510",
         "airline": "JAL",
         "fromName": "千歳",
         "seatCount": 369,
-        "lobbyExitMinutes": 6,
+        "lobbyExitMinutes": 0,
         "lobbyExitTime": "14:55"
       },
       {
@@ -211,7 +211,7 @@
         "airline": "JAL",
         "fromName": "那覇",
         "seatCount": 369,
-        "lobbyExitMinutes": 7,
+        "lobbyExitMinutes": 1,
         "lobbyExitTime": "14:56"
       },
       {
@@ -219,7 +219,7 @@
         "airline": "JAL",
         "fromName": "南紀白浜",
         "seatCount": 95,
-        "lobbyExitMinutes": 12,
+        "lobbyExitMinutes": 6,
         "lobbyExitTime": "15:01"
       },
       {
@@ -227,41 +227,25 @@
         "airline": "JAL",
         "fromName": "高松",
         "seatCount": 166,
-        "lobbyExitMinutes": 36,
+        "lobbyExitMinutes": 30,
         "lobbyExitTime": "15:25"
+      },
+      {
+        "flightNumber": "JL258",
+        "airline": "JAL",
+        "fromName": "広島",
+        "seatCount": 166,
+        "lobbyExitMinutes": 37,
+        "lobbyExitTime": "15:32"
       }
     ],
     "3": [
-      {
-        "flightNumber": "NH464",
-        "airline": "ANA",
-        "fromName": "那覇",
-        "seatCount": 200,
-        "lobbyExitMinutes": 0,
-        "lobbyExitTime": "14:49"
-      },
-      {
-        "flightNumber": "NH062",
-        "airline": "ANA",
-        "fromName": "千歳",
-        "seatCount": 405,
-        "lobbyExitMinutes": 1,
-        "lobbyExitTime": "14:50"
-      },
-      {
-        "flightNumber": "NH646",
-        "airline": "ANA",
-        "fromName": "熊本",
-        "seatCount": 194,
-        "lobbyExitMinutes": 4,
-        "lobbyExitTime": "14:53"
-      },
       {
         "flightNumber": "NH1080",
         "airline": "ANA",
         "fromName": "宮古",
         "seatCount": 194,
-        "lobbyExitMinutes": 8,
+        "lobbyExitMinutes": 2,
         "lobbyExitTime": "14:57"
       },
       {
@@ -269,8 +253,32 @@
         "airline": "ANA",
         "fromName": "宮崎",
         "seatCount": 166,
-        "lobbyExitMinutes": 13,
+        "lobbyExitMinutes": 7,
         "lobbyExitTime": "15:02"
+      },
+      {
+        "flightNumber": "NH566",
+        "airline": "ANA",
+        "fromName": "高知",
+        "seatCount": 146,
+        "lobbyExitMinutes": 8,
+        "lobbyExitTime": "15:03"
+      },
+      {
+        "flightNumber": "NH1894",
+        "airline": "ANA",
+        "fromName": "八丈島",
+        "seatCount": 146,
+        "lobbyExitMinutes": 10,
+        "lobbyExitTime": "15:05"
+      },
+      {
+        "flightNumber": "NH2416",
+        "airline": "ANA",
+        "fromName": "熊本",
+        "seatCount": 166,
+        "lobbyExitMinutes": 18,
+        "lobbyExitTime": "15:13"
       }
     ],
     "4": [
@@ -279,7 +287,7 @@
         "airline": "JAL",
         "fromName": "ソウル(金浦)",
         "seatCount": 244,
-        "lobbyExitMinutes": 11,
+        "lobbyExitMinutes": 5,
         "lobbyExitTime": "15:00"
       },
       {
@@ -287,7 +295,7 @@
         "airline": "JAL",
         "fromName": "ヘルシンキ",
         "seatCount": 246,
-        "lobbyExitMinutes": 26,
+        "lobbyExitMinutes": 20,
         "lobbyExitTime": "15:15"
       },
       {
@@ -295,7 +303,7 @@
         "airline": "ANA",
         "fromName": "ソウル(金浦)",
         "seatCount": 202,
-        "lobbyExitMinutes": 31,
+        "lobbyExitMinutes": 25,
         "lobbyExitTime": "15:20"
       },
       {
@@ -303,7 +311,7 @@
         "airline": "JAL",
         "fromName": "パリ",
         "seatCount": 339,
-        "lobbyExitMinutes": 37,
+        "lobbyExitMinutes": 31,
         "lobbyExitTime": "15:26"
       },
       {
@@ -311,12 +319,12 @@
         "airline": "JAL",
         "fromName": "ダラス",
         "seatCount": 339,
-        "lobbyExitMinutes": 47,
+        "lobbyExitMinutes": 41,
         "lobbyExitTime": "15:36"
       }
     ]
   },
   "sourceStale": false,
   "countSource": "yolo",
-  "cameraLiveAt": "2026-12-03T14:48:43+09:00"
+  "cameraLiveAt": "2026-12-03T14:54:43+09:00"
 }
