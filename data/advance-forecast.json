@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "generatedAt": "2026-12-09T20:53:00+09:00",
+  "generatedAt": "2026-12-09T20:59:00+09:00",
   "note": "15分あたりの列移動回数(相対指標)。計測の都合で実際より少なめに出る。出庫台数=列移動回数×横台数(rowWidth)。",
   "trainedRows": 18354,
   "flightApplied": true,
@@ -8,7 +8,7 @@
     "stall1": {
       "lag": 0,
       "corr": 0.024,
-      "n": 3687,
+      "n": 3688,
       "applied": false
     },
     "stall2": {
@@ -37,11 +37,11 @@
     "stall4": 8
   },
   "current": {
-    "time": "20:53",
+    "time": "20:59",
     "stalls": {
       "stall1": {
         "actual": 0,
-        "departure": 1,
+        "departure": 0,
         "forecast": 0.2
       },
       "stall2": {
@@ -50,13 +50,13 @@
         "forecast": 0.4
       },
       "stall3": {
-        "actual": 1,
-        "departure": 0,
+        "actual": 0,
+        "departure": 1,
         "forecast": 0.5
       },
       "stall4": {
-        "actual": 0,
-        "departure": 1,
+        "actual": 1,
+        "departure": 0,
         "forecast": 0.5
       }
     }
@@ -1615,10 +1615,10 @@
     {
       "time": "20:30",
       "stalls": {
-        "stall1": 0,
+        "stall1": 1,
         "stall2": 1,
         "stall3": 2,
-        "stall4": 1
+        "stall4": 2
       },
       "quality": {
         "confidence": "reference",
@@ -3218,9 +3218,9 @@
         "reasons": [
           "image_qc"
         ],
-        "sampleRows": 3984,
+        "sampleRows": 3995,
         "rainRate": 0.131,
-        "nightRate": 0.186,
+        "nightRate": 0.185,
         "imageQcLowRate": 1
       }
     },
