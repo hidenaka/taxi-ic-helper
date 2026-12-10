@@ -1,8 +1,8 @@
 {
   "schema_version": 4,
-  "generatedAt": "2026-12-10T19:14:00+09:00",
+  "generatedAt": "2026-12-10T19:20:00+09:00",
   "note": "15分あたりの列移動回数(相対指標)。計測の都合で実際より少なめに出る。出庫台数=列移動回数×横台数(rowWidth)。",
-  "trainedRows": 18443,
+  "trainedRows": 18444,
   "flightApplied": true,
   "learnedLag": {
     "stall1": {
@@ -37,27 +37,27 @@
     "stall4": 8
   },
   "current": {
-    "time": "19:14",
+    "time": "19:20",
     "stalls": {
       "stall1": {
-        "actual": 1,
-        "departure": 1,
-        "forecast": 0.6
+        "actual": 0,
+        "departure": 0,
+        "forecast": 0.4
       },
       "stall2": {
         "actual": 1,
         "departure": 0,
-        "forecast": 0.2
+        "forecast": 0.1
       },
       "stall3": {
         "actual": 0,
         "departure": 0,
-        "forecast": 1.3
+        "forecast": 0.6
       },
       "stall4": {
         "actual": 0,
         "departure": 0,
-        "forecast": 0.1
+        "forecast": 0.2
       }
     }
   },
@@ -1491,6 +1491,26 @@
         "nightRate": 0.018,
         "imageQcLowRate": 0.179
       }
+    },
+    {
+      "time": "19:00",
+      "stalls": {
+        "stall1": 1,
+        "stall2": 1,
+        "stall3": 0,
+        "stall4": 0
+      },
+      "quality": {
+        "confidence": "reference",
+        "condition": "day",
+        "reasons": [
+          "image_qc"
+        ],
+        "sampleRows": 4058,
+        "rainRate": 0.138,
+        "nightRate": 0.126,
+        "imageQcLowRate": 0.597
+      }
     }
   ],
   "slots": [
@@ -2172,7 +2192,7 @@
       "time": "08:30",
       "stalls": {
         "stall1": 0,
-        "stall2": 0,
+        "stall2": 0.1,
         "stall3": 0.5,
         "stall4": 0
       },
@@ -2477,7 +2497,7 @@
     {
       "time": "12:45",
       "stalls": {
-        "stall1": 0.9,
+        "stall1": 0.8,
         "stall2": 0.9,
         "stall3": 0.4,
         "stall4": 0.2
@@ -2531,7 +2551,7 @@
     {
       "time": "13:30",
       "stalls": {
-        "stall1": 1,
+        "stall1": 0.9,
         "stall2": 1.1,
         "stall3": 0.3,
         "stall4": 0.1
@@ -2567,7 +2587,7 @@
     {
       "time": "14:00",
       "stalls": {
-        "stall1": 0.6,
+        "stall1": 0.5,
         "stall2": 1,
         "stall3": 1,
         "stall4": 0.3
@@ -2659,7 +2679,7 @@
       "stalls": {
         "stall1": 0.8,
         "stall2": 0.3,
-        "stall3": 2.1,
+        "stall3": 2,
         "stall4": 0.5
       },
       "quality": {
@@ -2837,7 +2857,7 @@
     {
       "time": "17:45",
       "stalls": {
-        "stall1": 1.2,
+        "stall1": 1.1,
         "stall2": 0.8,
         "stall3": 1,
         "stall4": 2.2
@@ -2909,9 +2929,9 @@
     {
       "time": "18:45",
       "stalls": {
-        "stall1": 0.5,
+        "stall1": 0.2,
         "stall2": 0.4,
-        "stall3": 1.1,
+        "stall3": 1.4,
         "stall4": 0.6
       },
       "quality": {
@@ -2927,9 +2947,9 @@
     {
       "time": "19:00",
       "stalls": {
-        "stall1": 1,
+        "stall1": 0.7,
         "stall2": 0.3,
-        "stall3": 1.5,
+        "stall3": 1,
         "stall4": 0.6
       },
       "quality": {
@@ -2938,7 +2958,7 @@
         "reasons": [
           "image_qc"
         ],
-        "sampleRows": 4057,
+        "sampleRows": 4058,
         "rainRate": 0.138,
         "nightRate": 0.126,
         "imageQcLowRate": 0.597
@@ -2949,7 +2969,7 @@
       "stalls": {
         "stall1": 0.4,
         "stall2": 0.2,
-        "stall3": 0.4,
+        "stall3": 0.5,
         "stall4": 0.3
       },
       "quality": {
@@ -2958,16 +2978,16 @@
         "reasons": [
           "image_qc"
         ],
-        "sampleRows": 4031,
+        "sampleRows": 4041,
         "rainRate": 0.135,
-        "nightRate": 0.189,
+        "nightRate": 0.188,
         "imageQcLowRate": 0.992
       }
     },
     {
       "time": "19:30",
       "stalls": {
-        "stall1": 0.2,
+        "stall1": 0.5,
         "stall2": 0.8,
         "stall3": 0.6,
         "stall4": 0.6
@@ -2987,10 +3007,10 @@
     {
       "time": "19:45",
       "stalls": {
-        "stall1": 0.5,
+        "stall1": 0.7,
         "stall2": 0.5,
         "stall3": 0.7,
-        "stall4": 0.7
+        "stall4": 1.1
       },
       "quality": {
         "confidence": "reference",
@@ -3007,10 +3027,10 @@
     {
       "time": "20:00",
       "stalls": {
-        "stall1": 0.4,
-        "stall2": 1.1,
-        "stall3": 0.9,
-        "stall4": 1
+        "stall1": 0.8,
+        "stall2": 0.8,
+        "stall3": 1.3,
+        "stall4": 0.4
       },
       "quality": {
         "confidence": "reference",
@@ -3027,9 +3047,9 @@
     {
       "time": "20:15",
       "stalls": {
-        "stall1": 0.2,
-        "stall2": 1.1,
-        "stall3": 1.9,
+        "stall1": 0.3,
+        "stall2": 0.6,
+        "stall3": 1.6,
         "stall4": 0.3
       },
       "quality": {
@@ -3049,7 +3069,7 @@
       "stalls": {
         "stall1": 0.4,
         "stall2": 0.7,
-        "stall3": 1.1,
+        "stall3": 0.9,
         "stall4": 0.7
       },
       "quality": {
@@ -3236,7 +3256,7 @@
       "stalls": {
         "stall1": 0.5,
         "stall2": 2,
-        "stall3": 1.3,
+        "stall3": 2.1,
         "stall4": 0.7
       },
       "quality": {
@@ -3256,7 +3276,7 @@
       "time": "23:00",
       "stalls": {
         "stall1": 0.8,
-        "stall2": 0.9,
+        "stall2": 1,
         "stall3": 0.9,
         "stall4": 0.9
       },
