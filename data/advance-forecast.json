@@ -1,8 +1,8 @@
 {
   "schema_version": 4,
-  "generatedAt": "2026-12-13T02:27:00+09:00",
+  "generatedAt": "2026-12-13T02:33:00+09:00",
   "note": "15分あたりの列移動回数(相対指標)。計測の都合で実際より少なめに出る。出庫台数=列移動回数×横台数(rowWidth)。",
-  "trainedRows": 18664,
+  "trainedRows": 18665,
   "flightApplied": true,
   "learnedLag": {
     "stall1": {
@@ -37,7 +37,7 @@
     "stall4": 8
   },
   "current": {
-    "time": "02:27",
+    "time": "02:33",
     "stalls": {
       "stall1": {
         "actual": 0,
@@ -47,12 +47,12 @@
       "stall2": {
         "actual": 0,
         "departure": 0,
-        "forecast": 0.2
+        "forecast": 0.1
       },
       "stall3": {
         "actual": 0,
         "departure": 0,
-        "forecast": 0.3
+        "forecast": 0.1
       },
       "stall4": {
         "actual": 0,
@@ -248,6 +248,27 @@
         "sampleRows": 4103,
         "rainRate": 0.125,
         "nightRate": 0.184,
+        "imageQcLowRate": 1
+      }
+    },
+    {
+      "time": "02:15",
+      "stalls": {
+        "stall1": 0,
+        "stall2": 0,
+        "stall3": 0,
+        "stall4": 0
+      },
+      "quality": {
+        "confidence": "reference",
+        "condition": "early",
+        "reasons": [
+          "early",
+          "image_qc"
+        ],
+        "sampleRows": 4107,
+        "rainRate": 0.163,
+        "nightRate": 0.183,
         "imageQcLowRate": 1
       }
     }
@@ -446,8 +467,8 @@
       "time": "02:15",
       "stalls": {
         "stall1": 0,
-        "stall2": 0.2,
-        "stall3": 0.3,
+        "stall2": 0.1,
+        "stall3": 0.2,
         "stall4": 0
       },
       "quality": {
@@ -457,7 +478,7 @@
           "early",
           "image_qc"
         ],
-        "sampleRows": 4102,
+        "sampleRows": 4107,
         "rainRate": 0.163,
         "nightRate": 0.183,
         "imageQcLowRate": 1
@@ -478,7 +499,7 @@
           "early",
           "image_qc"
         ],
-        "sampleRows": 4065,
+        "sampleRows": 4071,
         "rainRate": 0.163,
         "nightRate": 0.182,
         "imageQcLowRate": 1
