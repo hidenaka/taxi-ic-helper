@@ -1,8 +1,8 @@
 {
   "schema_version": 4,
-  "generatedAt": "2026-12-13T20:53:00+09:00",
+  "generatedAt": "2026-12-13T21:00:00+09:00",
   "note": "15分あたりの列移動回数(相対指標)。計測の都合で実際より少なめに出る。出庫台数=列移動回数×横台数(rowWidth)。",
-  "trainedRows": 18738,
+  "trainedRows": 18739,
   "flightApplied": true,
   "learnedLag": {
     "stall1": {
@@ -37,7 +37,7 @@
     "stall4": 8
   },
   "current": {
-    "time": "20:53",
+    "time": "21:00",
     "stalls": {
       "stall1": {
         "actual": 0,
@@ -47,17 +47,17 @@
       "stall2": {
         "actual": 0,
         "departure": 0,
-        "forecast": 1.1
+        "forecast": 1
       },
       "stall3": {
         "actual": 2,
         "departure": 0,
-        "forecast": 0.8
+        "forecast": 1
       },
       "stall4": {
         "actual": 0,
-        "departure": 0,
-        "forecast": 1.4
+        "departure": 1,
+        "forecast": 0.5
       }
     }
   },
@@ -1629,6 +1629,26 @@
         "sampleRows": 4121,
         "rainRate": 0.13,
         "nightRate": 0.181,
+        "imageQcLowRate": 1
+      }
+    },
+    {
+      "time": "20:45",
+      "stalls": {
+        "stall1": 0,
+        "stall2": 0,
+        "stall3": 2,
+        "stall4": 0
+      },
+      "quality": {
+        "confidence": "reference",
+        "condition": "day",
+        "reasons": [
+          "image_qc"
+        ],
+        "sampleRows": 4106,
+        "rainRate": 0.131,
+        "nightRate": 0.18,
         "imageQcLowRate": 1
       }
     }
@@ -3208,9 +3228,9 @@
       "time": "20:45",
       "stalls": {
         "stall1": 0.3,
-        "stall2": 1.1,
-        "stall3": 0.8,
-        "stall4": 1.4
+        "stall2": 1,
+        "stall3": 0.9,
+        "stall4": 1.2
       },
       "quality": {
         "confidence": "reference",
@@ -3218,7 +3238,7 @@
         "reasons": [
           "image_qc"
         ],
-        "sampleRows": 4094,
+        "sampleRows": 4106,
         "rainRate": 0.131,
         "nightRate": 0.18,
         "imageQcLowRate": 1
