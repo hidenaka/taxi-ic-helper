@@ -1,8 +1,8 @@
 {
   "schema_version": 4,
-  "generatedAt": "2026-12-16T22:28:00+09:00",
+  "generatedAt": "2026-12-16T22:34:00+09:00",
   "note": "15分あたりの列移動回数(相対指標)。計測の都合で実際より少なめに出る。出庫台数=列移動回数×横台数(rowWidth)。",
-  "trainedRows": 19032,
+  "trainedRows": 19033,
   "flightApplied": true,
   "learnedLag": {
     "stall1": {
@@ -37,27 +37,27 @@
     "stall4": 8
   },
   "current": {
-    "time": "22:28",
+    "time": "22:34",
     "stalls": {
       "stall1": {
         "actual": 1,
-        "departure": 1,
-        "forecast": 0.7
+        "departure": 0,
+        "forecast": 1.2
       },
       "stall2": {
         "actual": 0,
         "departure": 0,
-        "forecast": 1.1
+        "forecast": 0.8
       },
       "stall3": {
         "actual": 0,
-        "departure": 1,
-        "forecast": 2.7
+        "departure": 0,
+        "forecast": 2.8
       },
       "stall4": {
         "actual": 0,
         "departure": 0,
-        "forecast": 0.9
+        "forecast": 2.1
       }
     }
   },
@@ -1754,6 +1754,27 @@
         "sampleRows": 4202,
         "rainRate": 0.13,
         "nightRate": 0.18,
+        "imageQcLowRate": 1
+      }
+    },
+    {
+      "time": "22:15",
+      "stalls": {
+        "stall1": 1,
+        "stall2": 0,
+        "stall3": 0,
+        "stall4": 0
+      },
+      "quality": {
+        "confidence": "reference",
+        "condition": "night",
+        "reasons": [
+          "night",
+          "image_qc"
+        ],
+        "sampleRows": 4200,
+        "rainRate": 0.141,
+        "nightRate": 0.179,
         "imageQcLowRate": 1
       }
     }
@@ -3458,7 +3479,7 @@
       "time": "22:15",
       "stalls": {
         "stall1": 1.2,
-        "stall2": 1.7,
+        "stall2": 1.4,
         "stall3": 2.2,
         "stall4": 1.4
       },
@@ -3469,7 +3490,7 @@
           "night",
           "image_qc"
         ],
-        "sampleRows": 4197,
+        "sampleRows": 4200,
         "rainRate": 0.141,
         "nightRate": 0.179,
         "imageQcLowRate": 1
@@ -3478,7 +3499,7 @@
     {
       "time": "22:30",
       "stalls": {
-        "stall1": 1,
+        "stall1": 0.8,
         "stall2": 1.9,
         "stall3": 2.6,
         "stall4": 2.8
@@ -3490,7 +3511,7 @@
           "night",
           "image_qc"
         ],
-        "sampleRows": 4171,
+        "sampleRows": 4180,
         "rainRate": 0.153,
         "nightRate": 0.181,
         "imageQcLowRate": 1
@@ -3501,7 +3522,7 @@
       "stalls": {
         "stall1": 1.1,
         "stall2": 0.9,
-        "stall3": 0.6,
+        "stall3": 1,
         "stall4": 0.4
       },
       "quality": {
@@ -3523,7 +3544,7 @@
         "stall1": 0.9,
         "stall2": 1.3,
         "stall3": 2.6,
-        "stall4": 1.5
+        "stall4": 1.8
       },
       "quality": {
         "confidence": "reference",
