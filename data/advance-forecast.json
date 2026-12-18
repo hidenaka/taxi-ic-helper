@@ -1,8 +1,8 @@
 {
   "schema_version": 4,
-  "generatedAt": "2026-12-18T23:09:00+09:00",
+  "generatedAt": "2026-12-18T23:16:00+09:00",
   "note": "15分あたりの列移動回数(相対指標)。計測の都合で実際より少なめに出る。出庫台数=列移動回数×横台数(rowWidth)。",
-  "trainedRows": 19220,
+  "trainedRows": 19221,
   "flightApplied": true,
   "learnedLag": {
     "stall1": {
@@ -37,27 +37,27 @@
     "stall4": 8
   },
   "current": {
-    "time": "23:09",
+    "time": "23:16",
     "stalls": {
       "stall1": {
         "actual": 1,
         "departure": 0,
-        "forecast": 1.1
+        "forecast": 0.6
       },
       "stall2": {
         "actual": 0,
         "departure": 0,
-        "forecast": 0.6
+        "forecast": 0.5
       },
       "stall3": {
         "actual": 0,
-        "departure": 1,
-        "forecast": 0.5
+        "departure": 0,
+        "forecast": 2
       },
       "stall4": {
         "actual": 0,
         "departure": 0,
-        "forecast": 0.9
+        "forecast": 0.3
       }
     }
   },
@@ -1671,6 +1671,27 @@
         "sampleRows": 4256,
         "rainRate": 0.156,
         "nightRate": 0.176,
+        "imageQcLowRate": 1
+      }
+    },
+    {
+      "time": "23:00",
+      "stalls": {
+        "stall1": 1,
+        "stall2": 0,
+        "stall3": 0,
+        "stall4": 0
+      },
+      "quality": {
+        "confidence": "reference",
+        "condition": "night",
+        "reasons": [
+          "night",
+          "image_qc"
+        ],
+        "sampleRows": 4244,
+        "rainRate": 0.132,
+        "nightRate": 0.177,
         "imageQcLowRate": 1
       }
     }
@@ -3449,9 +3470,9 @@
           "night",
           "image_qc"
         ],
-        "sampleRows": 4235,
+        "sampleRows": 4244,
         "rainRate": 0.132,
-        "nightRate": 0.178,
+        "nightRate": 0.177,
         "imageQcLowRate": 1
       }
     },
@@ -3470,7 +3491,7 @@
           "night",
           "image_qc"
         ],
-        "sampleRows": 4235,
+        "sampleRows": 4238,
         "rainRate": 0.142,
         "nightRate": 0.178,
         "imageQcLowRate": 1
