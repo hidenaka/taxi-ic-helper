@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T07:08:43+09:00",
+  "generatedAt": "2026-12-24T07:14:46+09:00",
   "total": {
-    "occ": 26,
+    "occ": 24,
     "level": "空き"
   },
   "activity": {
@@ -16,44 +16,44 @@
     "stall1": {
       "label": "第1乗り場",
       "terminal": "T1",
-      "occ": 0,
+      "occ": 1,
       "recent1hDep": 0,
       "waitMin": null,
       "trend": "flat",
-      "fillRate": 0.322,
+      "fillRate": 0.298,
       "rankHint": "most-active",
       "fillMethod": "surface"
     },
     "stall2": {
       "label": "第2乗り場",
       "terminal": "T1",
-      "occ": 4,
+      "occ": 3,
       "recent1hDep": 0,
       "waitMin": null,
       "trend": "flat",
-      "fillRate": 0.197,
+      "fillRate": 0.245,
       "rankHint": null,
       "fillMethod": "surface"
     },
     "stall3": {
       "label": "第3乗り場",
       "terminal": "T2",
-      "occ": 7,
+      "occ": 8,
       "recent1hDep": 0,
       "waitMin": null,
       "trend": "flat",
-      "fillRate": 0.64,
-      "rankHint": "most-low",
+      "fillRate": 0.66,
+      "rankHint": null,
       "fillMethod": "surface"
     },
     "stall4": {
       "label": "第4乗り場",
       "terminal": "T2",
-      "occ": 15,
+      "occ": 12,
       "recent1hDep": 0,
       "waitMin": null,
       "trend": "flat",
-      "fillRate": 0.2542,
+      "fillRate": 0.2034,
       "rankHint": "most-low",
       "fillMethod": "count"
     }
@@ -61,22 +61,31 @@
   "terminalArrivals": {
     "T1": {
       "next30": 0,
-      "next60": 0
+      "next60": 1
     },
     "T2": {
-      "next30": 0,
-      "next60": 2
+      "next30": 1,
+      "next60": 5
     }
   },
   "terminalArrivalsList": {
-    "T1": [],
+    "T1": [
+      {
+        "flightNumber": "JL220",
+        "airline": "JAL",
+        "fromName": "関空",
+        "seatCount": 166,
+        "lobbyExitMinutes": 55,
+        "lobbyExitTime": "08:10"
+      }
+    ],
     "T2": [
       {
         "flightNumber": "NH856",
         "airline": "ANA",
         "fromName": "ジャカルタ",
         "seatCount": 184,
-        "lobbyExitMinutes": 31,
+        "lobbyExitMinutes": 25,
         "lobbyExitTime": "07:40"
       },
       {
@@ -84,30 +93,64 @@
         "airline": "ANA",
         "fromName": "ミュンヘン",
         "seatCount": 215,
-        "lobbyExitMinutes": 36,
+        "lobbyExitMinutes": 30,
         "lobbyExitTime": "07:45"
+      },
+      {
+        "flightNumber": "NH208",
+        "airline": "ANA",
+        "fromName": "MXP",
+        "seatCount": 215,
+        "lobbyExitMinutes": 55,
+        "lobbyExitTime": "08:10"
+      },
+      {
+        "flightNumber": "NH222",
+        "airline": "ANA",
+        "fromName": "ARN",
+        "seatCount": 184,
+        "lobbyExitMinutes": 55,
+        "lobbyExitTime": "08:10"
+      },
+      {
+        "flightNumber": "NH990",
+        "airline": "ANA",
+        "fromName": "関空",
+        "seatCount": 146,
+        "lobbyExitMinutes": 55,
+        "lobbyExitTime": "08:10"
       }
     ]
   },
   "noribaArrivalsList": {
-    "1": [],
-    "2": [],
-    "3": [],
-    "4": [
+    "1": [
       {
-        "flightNumber": "JL034",
+        "flightNumber": "JL220",
         "airline": "JAL",
-        "fromName": "バンコク",
-        "seatCount": 244,
-        "lobbyExitMinutes": 1,
-        "lobbyExitTime": "07:10"
-      },
+        "fromName": "関空",
+        "seatCount": 166,
+        "lobbyExitMinutes": 55,
+        "lobbyExitTime": "08:10"
+      }
+    ],
+    "2": [],
+    "3": [
+      {
+        "flightNumber": "NH990",
+        "airline": "ANA",
+        "fromName": "関空",
+        "seatCount": 146,
+        "lobbyExitMinutes": 55,
+        "lobbyExitTime": "08:10"
+      }
+    ],
+    "4": [
       {
         "flightNumber": "JL030",
         "airline": "JAL",
         "fromName": "デリー",
         "seatCount": 246,
-        "lobbyExitMinutes": 11,
+        "lobbyExitMinutes": 5,
         "lobbyExitTime": "07:20"
       },
       {
@@ -115,7 +158,7 @@
         "airline": "JAL",
         "fromName": "ホーチミン",
         "seatCount": 200,
-        "lobbyExitMinutes": 14,
+        "lobbyExitMinutes": 8,
         "lobbyExitTime": "07:23"
       },
       {
@@ -123,7 +166,7 @@
         "airline": "ANA",
         "fromName": "ジャカルタ",
         "seatCount": 184,
-        "lobbyExitMinutes": 31,
+        "lobbyExitMinutes": 25,
         "lobbyExitTime": "07:40"
       },
       {
@@ -131,12 +174,20 @@
         "airline": "ANA",
         "fromName": "ホーチミン",
         "seatCount": 294,
-        "lobbyExitMinutes": 31,
+        "lobbyExitMinutes": 25,
         "lobbyExitTime": "07:40"
+      },
+      {
+        "flightNumber": "NH218",
+        "airline": "ANA",
+        "fromName": "ミュンヘン",
+        "seatCount": 215,
+        "lobbyExitMinutes": 30,
+        "lobbyExitTime": "07:45"
       }
     ]
   },
   "sourceStale": false,
   "countSource": "yolo",
-  "cameraLiveAt": "2026-12-24T07:08:55+09:00"
+  "cameraLiveAt": "2026-12-24T07:14:53+09:00"
 }
