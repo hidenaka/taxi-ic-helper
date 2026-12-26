@@ -1,13 +1,13 @@
 {
   "schema_version": 4,
-  "generatedAt": "2026-12-27T02:25:00+09:00",
+  "generatedAt": "2026-12-27T02:31:00+09:00",
   "note": "15分あたりの列移動回数(相対指標)。計測の都合で実際より少なめに出る。出庫台数=列移動回数×横台数(rowWidth)。",
-  "trainedRows": 19993,
+  "trainedRows": 19994,
   "flightApplied": true,
   "learnedLag": {
     "stall1": {
       "lag": 0,
-      "corr": 0.028,
+      "corr": 0.027,
       "n": 4102,
       "applied": false
     },
@@ -37,7 +37,7 @@
     "stall4": 8
   },
   "current": {
-    "time": "02:25",
+    "time": "02:31",
     "stalls": {
       "stall1": {
         "actual": 0,
@@ -45,13 +45,13 @@
         "forecast": 0
       },
       "stall2": {
-        "actual": 1,
+        "actual": 0,
         "departure": 0,
         "forecast": 0.1
       },
       "stall3": {
         "actual": 2,
-        "departure": 2,
+        "departure": 1,
         "forecast": 0.1
       },
       "stall4": {
@@ -248,6 +248,27 @@
         "sampleRows": 4486,
         "rainRate": 0.125,
         "nightRate": 0.167,
+        "imageQcLowRate": 1
+      }
+    },
+    {
+      "time": "02:15",
+      "stalls": {
+        "stall1": 0,
+        "stall2": 0,
+        "stall3": 3,
+        "stall4": 0
+      },
+      "quality": {
+        "confidence": "reference",
+        "condition": "early",
+        "reasons": [
+          "early",
+          "image_qc"
+        ],
+        "sampleRows": 4493,
+        "rainRate": 0.163,
+        "nightRate": 0.166,
         "imageQcLowRate": 1
       }
     }
@@ -447,7 +468,7 @@
       "stalls": {
         "stall1": 0,
         "stall2": 0.1,
-        "stall3": 0.1,
+        "stall3": 0.6,
         "stall4": 0
       },
       "quality": {
@@ -457,9 +478,9 @@
           "early",
           "image_qc"
         ],
-        "sampleRows": 4485,
+        "sampleRows": 4493,
         "rainRate": 0.163,
-        "nightRate": 0.167,
+        "nightRate": 0.166,
         "imageQcLowRate": 1
       }
     },
@@ -478,7 +499,7 @@
           "early",
           "image_qc"
         ],
-        "sampleRows": 4455,
+        "sampleRows": 4458,
         "rainRate": 0.163,
         "nightRate": 0.165,
         "imageQcLowRate": 1
