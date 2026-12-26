@@ -13,9 +13,16 @@ export function updateOvernight(previous, fresh, checkedAt) {
   }
   const flights = previous.flights.map(f => {
     const n = byFlight.get(key(f));
-    if (!n || f.status === '欠航' || f.status === '到着' || (f.actualTime && f.actualTime !== 'to be determined')) return f;
+    if (!n || f.status === '欠航') return f;
+    // Mark a previous overnight poll's result, never a duplicate from an older schedule.
+    if (f.status === '到着' || (f.actualTime && f.actualTime !== 'to be determined')) {
+      if (previous.overnightUpdatedAt && overnight(f.actualTime) && f.actualTime === n.actualTime) {
+        return { ...f, overnightActual: true };
+      }
+      return f;
+    }
     const actualTime = overnight(n.actualTime) ? n.actualTime : null;
-    return { ...f, actualTime, estimatedTime: overnight(n.estimatedTime) ? n.estimatedTime : f.estimatedTime,
+    return { ...f, actualTime, overnightActual: !!actualTime, estimatedTime: overnight(n.estimatedTime) ? n.estimatedTime : f.estimatedTime,
       status: actualTime ? '到着' : (n.status ?? f.status), lobbyExitTime: null };
   });
   return { ...previous, flights, overnightUpdatedAt: checkedAt };
