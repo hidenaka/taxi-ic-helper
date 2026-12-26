@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { updateOvernight } from './lib/overnight-arrivals.mjs';
 import { fetchHndArrivals } from './lib/odpt-client.mjs';
 import { transformArrivals } from './lib/arrival-transformer.mjs';
 import { buildEffectiveTransitShare } from './lib/correction-engine.mjs';
@@ -9,16 +10,6 @@ const TOKEN = process.env.ODPT_TOKEN;
 if (!TOKEN) {
   console.error('ERROR: ODPT_TOKEN env var is required');
   process.exit(1);
-}
-
-// JST 5:00 前は到着便がほぼないのでスキップ
-const jstHour = parseInt(
-  new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', hour: 'numeric', hour12: false }),
-  10
-);
-if (jstHour < 5) {
-  console.log(`JST ${jstHour}:00 - skipping (before 05:00)`);
-  process.exit(0);
 }
 
 const seatsMaster = JSON.parse(readFileSync('./data/aircraft-seats.json', 'utf8'));
@@ -94,6 +85,19 @@ const out = transformArrivals(
   aircraftFallbackMaster
 );
 
+const outPath = './data/arrivals.json';
+if (Number(out.updatedAt.slice(11, 13)) < 5) {
+  if (existsSync(outPath)) {
+    const previous = JSON.parse(readFileSync(outPath, 'utf8'));
+    const night = updateOvernight(previous, out.flights, out.updatedAt);
+    if (night) {
+      writeFileSync(outPath, JSON.stringify(night, null, 2), 'utf8');
+      console.log('Overnight check completed for', previous.updatedAt.slice(0, 10));
+    }
+  }
+  process.exit(0);
+}
+
 // 到着出口 → 北/南ウイング を best-effort で付与する。
 // 羽田公式サイトの非公開 API（国内線 T1/T2 のみ）。取得失敗しても arrivals.json は壊さない。
 // 各便に wing: '北'|'南'|null を必ず付ける（表示側は wing があれば併記する）。
@@ -118,7 +122,6 @@ for (const f of out.flights) {
   f.poolLane = poolLane(f.terminal, f.wing, f.isInternational);
 }
 
-const outPath = './data/arrivals.json';
 const newJson = JSON.stringify(out, null, 2);
 
 if (existsSync(outPath)) {
