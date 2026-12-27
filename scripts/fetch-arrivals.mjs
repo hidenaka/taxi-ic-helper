@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { updateOvernight } from './lib/overnight-arrivals.mjs';
+import { updateOvernight, supplementHanedaActuals } from './lib/overnight-arrivals.mjs';
 import { fetchHndArrivals } from './lib/odpt-client.mjs';
 import { transformArrivals } from './lib/arrival-transformer.mjs';
 import { buildEffectiveTransitShare } from './lib/correction-engine.mjs';
-import { fetchWingMap, normalizeFlightNumber, poolLane } from './lib/haneda-exits.mjs';
+import { fetchHanedaArrivalsRaw, buildWingMap, normalizeFlightNumber, poolLane } from './lib/haneda-exits.mjs';
 
 const TOKEN = process.env.ODPT_TOKEN;
 if (!TOKEN) {
@@ -91,6 +91,12 @@ if (Number(out.updatedAt.slice(11, 13)) < 5) {
     const previous = JSON.parse(readFileSync(outPath, 'utf8'));
     const night = updateOvernight(previous, out.flights, out.updatedAt);
     if (night) {
+      try {
+        const board = await fetchHanedaArrivalsRaw(previous.updatedAt.slice(0, 10).replaceAll('-', ''));
+        console.log('Haneda confirmed overnight supplement:', supplementHanedaActuals(night, board));
+      } catch (e) {
+        console.warn('Haneda supplement unavailable, keeping ODPT results:', e.message);
+      }
       writeFileSync(outPath, JSON.stringify(night, null, 2), 'utf8');
       console.log('Overnight check completed for', previous.updatedAt.slice(0, 10));
     }
@@ -104,8 +110,9 @@ if (Number(out.updatedAt.slice(11, 13)) < 5) {
 for (const f of out.flights) f.wing = null;
 try {
   const wingTableFull = JSON.parse(readFileSync('./data/haneda-exit-wing.json', 'utf8'));
-  const searchDt = new Date().toLocaleString('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/-/g, '');
-  const wingMap = await fetchWingMap(searchDt, wingTableFull.wing);
+  const board = await fetchHanedaArrivalsRaw(out.updatedAt.slice(0, 10).replaceAll('-', ''));
+  const wingMap = buildWingMap(board, wingTableFull.wing);
+  console.log('Haneda confirmed supplement:', supplementHanedaActuals(out, board));
   let matched = 0;
   for (const f of out.flights) {
     const w = wingMap[normalizeFlightNumber(f.flightNumber)];

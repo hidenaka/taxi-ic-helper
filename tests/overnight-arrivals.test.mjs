@@ -21,3 +21,57 @@ test('actual after midnight wins, tomorrow timetable and partial outages cannot 
   }
   assert.equal(updateOvernight(prev,[old],'2026-12-28T00:05:00+09:00'),null);
 });
+
+import { supplementHanedaActuals } from '../scripts/lib/overnight-arrivals.mjs';
+
+const row = {
+  flightType: 'domestic', direction: 'arrival',
+  airlines: [{flightNumber:'HD38'}, {flightNumber:'NH4738'}],
+  date: {key:'20261226', change_date:'2026/12/27'},
+  terminal: {terminal:'T2'}, on_time:'22:40', change_time:'00:19',
+  status: {category:'arrived', text:'到着済み'},
+};
+const nh = {flightNumber:'NH4738', terminal:'T2', scheduledTime:'22:40', estimatedTime:'24:18', status:'不明'};
+const night = () => ({...prev, overnightUpdatedAt:at, flights:[{...nh}]});
+
+test('confirmed codeshare or unpadded ANA number matches the service day and terminal', () => {
+  for (const [flightNumber, airlines] of [['NH4738',row.airlines],['NH082',[{flightNumber:'NH82'}]]]) {
+    const a = night();
+    a.flights[0].flightNumber = flightNumber;
+    assert.equal(supplementHanedaActuals(a,{flightlists:[{...row,airlines}]}),1);
+    assert.equal(a.flights[0].actualTime,'00:19');
+    assert.equal(a.flights[0].overnightActual,true);
+    assert.equal(a.flights[0].status,'到着');
+    assert.equal(a.flights.length,1);
+    assert.equal(supplementHanedaActuals(a,{flightlists:[row]}),0);
+    assert.equal(updateOvernight(a,[nh],at).flights[0].actualTime,'00:19');
+  }
+});
+
+test('do not use a prediction, wrong day, different schedule, future time, missing time or wrong terminal', () => {
+  for (const patch of [{status:{category:'delayed'}},{direction:'departure'}, {date:{...row.date,key:'20261225'}},
+    {date:{...row.date,change_date:'2026/12/28'}},{terminal:{terminal:'T1'}},{on_time:'22:45'},
+    {change_time:'-'},{change_time:'02:46'},{change_time:'23:75'}]) {
+    const a = night();
+    assert.equal(supplementHanedaActuals(a,{flightlists:[{...row,...patch}]}),0);
+    assert.deepEqual(a.flights,[nh]);
+  }
+});
+
+test('keep recorded actuals and cancellations and ignore conflicting airport matches', () => {
+  const a = night();
+  a.flights.push({...nh,actualTime:'00:20',status:'到着'},{...nh,status:'欠航'});
+  assert.equal(supplementHanedaActuals(a,{flightlists:[row,{...row,change_time:'00:24'}]}),0);
+  assert.equal(supplementHanedaActuals(a,{flightlists:[row]}),1);
+  assert.equal(a.flights[1].actualTime,'00:20');
+  assert.equal(a.flights[2].status,'欠航');
+});
+
+test('same-day arrival is not marked overnight, including before the first night poll', () => {
+  const a = { ...prev, flights: [{...nh}] };
+  const board = { flightlists:[{...row, date:{...row.date,change_date:'2026/12/26'},change_time:'23:15'}] };
+  assert.equal(supplementHanedaActuals(a, {flightlists:[row]}),0);
+  assert.equal(supplementHanedaActuals(a, board),1);
+  assert.equal(a.flights[0].actualTime,'23:15');
+  assert.equal(a.flights[0].overnightActual,false);
+});
