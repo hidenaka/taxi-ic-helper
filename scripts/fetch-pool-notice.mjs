@@ -4,6 +4,7 @@ import { writeFileSync, appendFileSync, readFileSync, existsSync, mkdirSync } fr
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { extractTdText, buildPoolNotice } from './lib/pool-notice.mjs';
+import { updatePaxHistory } from './lib/flight-pax-history.mjs';
 import { parseFlightNotice, summarizeFlightNotice } from './lib/notice-flights.mjs';
 
 const ROOT = process.cwd();
@@ -72,6 +73,14 @@ if (notice.hasFlightNotice) {
 } else {
   notice.lateFlights = null;
 }
+
+// Keep the first observation of each change across ticks, including after the notice disappears.
+let previousPax = [];
+if (existsSync(OUT)) {
+  try { previousPax = JSON.parse(readFileSync(OUT, 'utf8')).flightPaxHistory; }
+  catch (e) { console.warn('[pool-notice] prior passenger log unreadable:', e.message); }
+}
+notice.flightPaxHistory = updatePaxHistory(previousPax, notice);
 
 writeFileSync(OUT, JSON.stringify(notice, null, 2) + '\n', 'utf8');
 console.log(`[pool-notice] wrote pool-notice.json (tail=${notice.tailRegulation} flightNotice=${notice.hasFlightNotice} lateFlights=${notice.lateFlights ? notice.lateFlights.flights.length + '便' : 'なし'})`);
